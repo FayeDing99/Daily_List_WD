@@ -132,7 +132,12 @@
     "设置":"Settings","通用":"General","外观":"Appearance","到点提醒":"Reminders","日程开始时发送通知":"Notify me when events start",
     "夜间模式":"Dark mode","深色界面，夜里更护眼":"Easier on the eyes at night","语言":"Language","界面显示语言":"Display language",
     "主题色":"Theme color","米色背景保持不变":"The beige background stays the same",
-    "鼠尾草绿":"Sage","雾粉":"Rose","雾蓝":"Mist","灰紫":"Lilac","可可棕":"Cocoa","打开设置":"Open settings"
+    "鼠尾草绿":"Sage","雾粉":"Rose","雾蓝":"Mist","灰紫":"Lilac","可可棕":"Cocoa","打开设置":"Open settings",
+    "笔记本":"Notebook","显示笔记本":"Show notebook","在待办页日程下方显示入口":"Show it below Events on the To-do page",
+    "笔记本名字":"Notebook name","最多 12 个字":"Up to 12 characters","灵感盲盒":"Idea lucky dip","新建笔记":"New note",
+    "搜索笔记":"Search notes","清除搜索":"Clear search","置顶":"Pin","已置顶":"Pinned","写下此刻的灵感、想法或备忘…":"Jot down an idea, a thought or a memo…",
+    "点一下继续画":"Tap to keep drawing","涂鸦":"Doodle","改涂鸦":"Edit doodle","转成待办":"Make a to-do","撤销":"Undo","清空":"Clear",
+    "再抽一张":"Draw again","打开这条":"Open it","打开笔记本":"Open notebook","画笔颜色":"Ink color","画笔粗细":"Brush size"
   };
   var CJK=/[㐀-鿿＀-￯　-〿]/;
   function tAll(x){ return tr(x,null,false); }
@@ -920,6 +925,97 @@
   }
   .item-edit:hover{color:var(--accent);}
 
+  /* ---------- idea notebook ---------- */
+  .notebook-row{
+    width:100%;display:flex;align-items:center;gap:12px;margin:0 0 18px;background:var(--surface);
+    border-radius:var(--radius-lg);padding:14px;box-shadow:var(--shadow-sm);border:1px solid var(--line);
+    font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:box-shadow .2s ease,transform .2s ease;
+  }
+  .notebook-row:hover{box-shadow:var(--shadow);transform:translateY(-1px);}
+  .notebook-row[hidden]{display:none;}
+  .nb-ic{width:36px;height:36px;border-radius:12px;background:var(--amber-tint);color:var(--amber);display:flex;align-items:center;justify-content:center;flex:none;}
+  .nb-ic svg{width:18px;height:18px;}
+  .nb-text{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .nb-name{font-weight:800;font-size:14.5px;color:var(--ink);}
+  .nb-sub{color:var(--ink-3);font-size:12px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nb-count{font-size:12px;color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums;}
+  .nb-arrow{width:15px;height:15px;color:var(--ink-3);flex:none;}
+  .nb-name-input{width:128px;height:36px;border:1.6px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;font-size:16px;font-weight:700;color:var(--ink);text-align:right;font-family:inherit;flex:none;}
+  .nb-name-input:focus,.nb-search input:focus,.note-textarea:focus{outline:none;border-color:var(--accent);}
+  .sheet.tall{max-height:92vh;}
+  .sheet-title.tight{margin-bottom:4px;}
+  .nb-head,.doodle-head,.note-ed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .nb-head{margin-bottom:14px;}
+  .nb-head-text{min-width:0;}
+  .nb-summary{color:var(--ink-3);font-size:12px;font-weight:700;}
+  .nb-head-actions{display:flex;gap:8px;flex:none;}
+  .nb-round-btn{width:38px;height:38px;border-radius:50%;border:1.6px solid var(--line);background:var(--surface);color:var(--ink-2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .nb-round-btn svg{width:17px;height:17px;}
+  .nb-round-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .nb-round-btn:disabled{opacity:.35;cursor:default;}
+  .nb-search{display:flex;align-items:center;gap:8px;height:44px;border:1.6px solid var(--line);background:var(--surface);border-radius:12px;padding:0 12px;color:var(--ink-3);}
+  .nb-search:focus-within{border-color:var(--accent);}
+  .nb-search svg{width:16px;height:16px;flex:none;}
+  .nb-search input{flex:1;min-width:0;border:none;background:transparent;font-size:16px;font-weight:700;color:var(--ink);font-family:inherit;-webkit-appearance:none;appearance:none;}
+  .nb-search input::-webkit-search-cancel-button{display:none;}
+  .nb-search input::placeholder,.note-textarea::placeholder,.nb-name-input::placeholder{color:var(--ink-3);}
+  .nb-search-clear{border:none;background:none;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer;padding:0 2px 2px;}
+  .nb-search-clear[hidden]{display:none;}
+  .nb-filter,.note-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px;}
+  .chip.small{padding:5px 12px;font-size:12px;font-family:inherit;}
+  .nb-empty{text-align:center;padding:34px 10px;color:var(--ink-3);font-size:13.5px;font-weight:600;line-height:1.5;}
+  .nb-day{display:flex;align-items:center;gap:5px;color:var(--ink-3);font-size:11.5px;font-weight:700;margin:16px 2px 8px;letter-spacing:.02em;}
+  .nb-day svg{width:12px;height:12px;}
+  .note-list{display:flex;flex-direction:column;gap:8px;}
+  .note-card{display:block;width:100%;text-align:left;font-family:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 13px 9px;cursor:pointer;}
+  .note-card:hover{border-color:var(--ink-3);}
+  .note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.55;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .note-thumb{display:block;width:100%;height:150px;object-fit:contain;border-radius:10px;background:var(--surface-soft);margin-bottom:8px;}
+  .note-foot{display:flex;align-items:center;gap:6px;margin-top:7px;}
+  .note-tag{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--accent-tint);color:var(--accent);}
+  .note-tag.tag-memo{background:var(--amber-tint);color:var(--amber);}
+  .note-tag.tag-quote{background:var(--teal-tint);color:var(--teal);}
+  .note-pin{width:11px;height:11px;color:var(--ink-3);}
+  .note-time{margin-left:auto;font-size:11px;color:var(--ink-3);font-weight:600;font-variant-numeric:tabular-nums;}
+  .note-ed-head{margin-bottom:10px;}
+  .note-stamp{font-size:11.5px;color:var(--ink-3);font-weight:600;}
+  .note-pin-btn{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink-3);padding:5px 10px;border-radius:999px;border:1.4px solid var(--line);background:none;cursor:pointer;font-family:inherit;}
+  .note-pin-btn svg{width:12px;height:12px;}
+  .note-pin-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-tint);}
+  .note-textarea{display:block;width:100%;min-height:190px;resize:vertical;background:var(--surface);border:1.6px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;line-height:1.65;color:var(--ink);font-weight:600;font-family:inherit;}
+  .note-doodle-box{position:relative;display:block;width:100%;margin-top:10px;padding:0;border:1.6px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;overflow:hidden;}
+  .note-doodle-box[hidden]{display:none;}
+  .note-doodle-box img{display:block;width:100%;height:200px;object-fit:contain;}
+  .note-doodle-hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--ink-3);font-weight:700;}
+  .tag-chip.tag-memo.active{border-color:var(--amber);background:var(--amber-tint);color:var(--amber);}
+  .tag-chip.tag-quote.active{border-color:var(--teal);background:var(--teal-tint);color:var(--teal);}
+  .note-tools{display:flex;gap:8px;margin:10px 0 6px;}
+  .note-tool{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--ink-2);cursor:pointer;font-family:inherit;}
+  .note-tool svg{width:18px;height:18px;}
+  .note-tool:hover{border-color:var(--ink-3);}
+  .note-tool.danger{color:var(--danger);}
+  .note-tool[hidden]{display:none;}
+  .doodle-sheet{max-width:600px;}
+  .doodle-head{margin-bottom:12px;}
+  .doodle-pad{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1.6px var(--line);overflow:hidden;}
+  .doodle-pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}
+  .doodle-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px;flex-wrap:wrap;}
+  .ink-row,.size-row{display:flex;align-items:center;gap:9px;}
+  .ink-dot{width:24px;height:24px;border-radius:50%;border:none;padding:0;cursor:pointer;box-shadow:0 0 0 2px var(--bg);}
+  .ink-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink-3);}
+  .size-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.6px solid var(--line);background:none;cursor:pointer;padding:0;}
+  .size-dot[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-tint);}
+  .size-dot span{border-radius:50%;background:var(--ink-2);}
+  .confirm-modal.blind-card{text-align:left;max-width:420px;}
+  .blind-label{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--ink);}
+  .blind-label svg{width:18px;height:18px;color:var(--amber);}
+  .blind-date{font-size:11.5px;color:var(--ink-3);font-weight:600;margin:6px 0 14px;}
+  .blind-thumb{height:180px;}
+  .blind-thumb[hidden]{display:none;}
+  .blind-text{font-size:15px;line-height:1.7;color:var(--ink);font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:hidden;}
+  .blind-tag-row{margin-top:10px;}
+  .blind-card .confirm-actions{margin-top:18px;}
+
   /* ---------- custom delete confirmation ---------- */
   .confirm-modal{
     width:100%;max-width:340px;background:var(--surface);border-radius:24px;padding:25px 22px 21px;
@@ -1217,6 +1313,12 @@
       <div class="card-list" id="list-schedule"></div>
       <button class="recurring-manage" id="manage-schedule-btn">管理日程</button>
     </div>
+    <button class="notebook-row" id="notebook-row" type="button" aria-label="打开笔记本" hidden>
+      <span class="nb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span>
+      <span class="nb-text"><span class="nb-name" id="nb-row-name" data-no-i18n></span><span class="nb-sub" id="nb-row-sub" data-no-i18n></span></span>
+      <span class="nb-count" id="nb-row-count"></span>
+      <svg class="nb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
   </div>
 
   <!-- CALENDAR VIEW -->
@@ -1313,6 +1415,19 @@
         </div>
       </div>
     </div>
+    <div class="settings-group-title">笔记本</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <span class="settings-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span>
+        <div class="settings-text"><div class="settings-label">显示笔记本</div><div class="settings-sub">在待办页日程下方显示入口</div></div>
+        <button class="settings-switch" id="nb-show-btn" type="button" aria-label="显示笔记本" aria-pressed="true"></button>
+      </div>
+      <div class="settings-row">
+        <span class="settings-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span>
+        <div class="settings-text"><div class="settings-label">笔记本名字</div><div class="settings-sub">最多 12 个字</div></div>
+        <input class="nb-name-input" id="nb-name-input" type="text" maxlength="12" autocomplete="off" aria-label="笔记本名字">
+      </div>
+    </div>
     <div class="settings-group-title">外观</div>
     <div class="settings-group">
       <div class="settings-row">
@@ -1329,6 +1444,82 @@
       </div>
     </div>
     <button class="btn btn-ghost" id="settings-close-btn" type="button">完成</button>
+  </div>
+</div>
+
+<!-- idea notebook -->
+<div class="backdrop" id="notebook-backdrop">
+  <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="nb-title">
+    <div class="sheet-grip"></div>
+    <div class="nb-head">
+      <div class="nb-head-text">
+        <h3 class="sheet-title tight" id="nb-title" data-no-i18n></h3>
+        <div class="nb-summary" id="nb-summary"></div>
+      </div>
+      <div class="nb-head-actions">
+        <button class="nb-round-btn" id="nb-blind-btn" type="button" title="灵感盲盒" aria-label="灵感盲盒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
+        <button class="nb-round-btn primary" id="nb-new-btn" type="button" title="新建笔记" aria-label="新建笔记"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <div class="nb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nb-search-input" type="search" placeholder="搜索笔记" autocomplete="off"><button type="button" class="nb-search-clear" id="nb-search-clear" aria-label="清除搜索" hidden>×</button></div>
+    <div class="nb-filter" id="nb-filter"></div>
+    <div id="nb-list"></div>
+    <button class="btn btn-ghost" id="nb-close-btn" type="button">关闭</button>
+  </div>
+</div>
+
+<div class="backdrop" id="note-backdrop">
+  <div class="sheet tall" role="dialog" aria-modal="true" aria-label="笔记本">
+    <div class="sheet-grip"></div>
+    <div class="note-ed-head">
+      <span class="note-stamp" id="note-stamp"></span>
+      <button class="note-pin-btn" id="note-pin-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/></svg><span id="note-pin-label">置顶</span></button>
+    </div>
+    <textarea class="note-textarea" id="note-text" maxlength="5000" placeholder="写下此刻的灵感、想法或备忘…"></textarea>
+    <button class="note-doodle-box" id="note-doodle-box" type="button" hidden><img id="note-doodle-img" alt=""><span class="note-doodle-hint">点一下继续画</span></button>
+    <div class="note-tags" id="note-tags"></div>
+    <div class="note-tools">
+      <button class="note-tool" id="note-doodle-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 9.2 12z"/><path d="M7 14a3 3 0 0 0-3 3c0 1.5-1 2.5-2 3 1 1 3 1.5 5 1.5a4 4 0 0 0 4-4 3 3 0 0 0-3-3.5z"/></svg><span id="note-doodle-label">涂鸦</span></button>
+      <button class="note-tool" id="note-task-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>转成待办</span></button>
+      <button class="note-tool danger" id="note-delete-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span>删除</span></button>
+    </div>
+    <button class="btn btn-primary" id="note-done-btn" type="button">完成</button>
+  </div>
+</div>
+
+<div class="backdrop center" id="blind-backdrop">
+  <div class="confirm-modal blind-card" role="dialog" aria-modal="true" aria-labelledby="blind-label">
+    <div class="blind-label" id="blind-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>灵感盲盒</span></div>
+    <div class="blind-date" id="blind-date"></div>
+    <img class="note-thumb blind-thumb" id="blind-img" alt="" hidden>
+    <div class="blind-text" id="blind-text" data-no-i18n></div>
+    <div class="blind-tag-row" id="blind-tag"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="blind-again-btn" type="button">再抽一张</button>
+      <button class="btn btn-primary" id="blind-open-btn" type="button">打开这条</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="doodle-backdrop">
+  <div class="sheet doodle-sheet" role="dialog" aria-modal="true" aria-labelledby="doodle-title">
+    <div class="sheet-grip"></div>
+    <div class="doodle-head">
+      <h3 class="sheet-title tight" id="doodle-title">涂鸦</h3>
+      <div class="nb-head-actions">
+        <button class="nb-round-btn" id="doodle-undo-btn" type="button" title="撤销" aria-label="撤销"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <button class="nb-round-btn" id="doodle-clear-btn" type="button" title="清空" aria-label="清空"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+      </div>
+    </div>
+    <div class="doodle-pad" id="doodle-pad"><canvas id="doodle-canvas"></canvas></div>
+    <div class="doodle-tools">
+      <div class="ink-row" id="doodle-inks" role="group" aria-label="画笔颜色"></div>
+      <div class="size-row" id="doodle-sizes" role="group" aria-label="画笔粗细"></div>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="doodle-cancel-btn" type="button">取消</button>
+      <button class="btn btn-primary" id="doodle-save-btn" type="button">完成</button>
+    </div>
   </div>
 </div>
 
@@ -1749,6 +1940,7 @@
     document.documentElement.dataset.theme=theme;
     try{ localStorage.setItem(THEME_KEY,theme); }catch(e){ /* ignore storage errors */ }
     updateThemeButton();
+    onNotebookThemeChange();
   }
   updateThemeButton();
   themeBtn.addEventListener("click",()=>setTheme(activeTheme()==="dark"?"light":"dark"));
@@ -1774,6 +1966,52 @@
   }
   const WEEKDAY=["一","二","三","四","五","六","日"];
 
+  /* ---------------- idea notebook: data (same format as the mini program) ----------------
+   * note = { id, text, tag:""|"idea"|"memo"|"quote", pinned, createdAt, updatedAt, doodle }
+   * doodle = null | { v:1, strokes:[{ c:inkName, s:size, p:[x,y,...] }] } in a 1000×750 space
+   */
+  const NB_W=1000, NB_H=750, NB_MAX_POINTS=24000;
+  const NB_TAGS=[{id:"idea",zh:"灵感",en:"Idea"},{id:"memo",zh:"备忘",en:"Memo"},{id:"quote",zh:"摘录",en:"Quote"}];
+  const NB_INKS={ink:{light:"#3F3A32",dark:"#ECE4D6"},sage:{light:"#7E8C6C",dark:"#9DB08C"},amber:{light:"#C79B6E",dark:"#D8AC7C"},rose:{light:"#B07D80",dark:"#D4A3A5"},mist:{light:"#6F86A0",dark:"#9DB2C8"},lilac:{light:"#8C7B9E",dark:"#B6A6C8"}};
+  const NB_INK_ORDER=["ink","sage","amber","rose","mist","lilac"];
+  const NB_SIZES=[6,12,24];
+  function normalizeDoodle(d){
+    if(!d||typeof d!=="object"||!Array.isArray(d.strokes)) return null;
+    let total=0; const strokes=[];
+    d.strokes.forEach(s=>{
+      if(!s||!Array.isArray(s.p)||s.p.length<2) return;
+      const p=[];
+      for(let i=0;i+1<s.p.length;i+=2){
+        const x=Number(s.p[i]),y=Number(s.p[i+1]);
+        if(!isFinite(x)||!isFinite(y)) continue;
+        p.push(Math.max(0,Math.min(NB_W,Math.round(x))),Math.max(0,Math.min(NB_H,Math.round(y))));
+      }
+      if(!p.length||total+p.length/2>NB_MAX_POINTS) return;
+      total+=p.length/2;
+      strokes.push({c:NB_INKS[s.c]?s.c:"ink",s:Math.max(2,Math.min(60,Number(s.s)||12)),p});
+    });
+    return strokes.length?{v:1,strokes}:null;
+  }
+  function normalizeNotes(list){
+    if(!Array.isArray(list)) return [];
+    const seen=new Set();
+    return list.filter(n=>n&&typeof n==="object").map(n=>{
+      const createdAt=Number(n.createdAt)||Date.now();
+      let id=typeof n.id==="string"&&n.id?n.id:uid();
+      if(seen.has(id)) id=uid();
+      seen.add(id);
+      return {id,text:typeof n.text==="string"?n.text.slice(0,5000):"",tag:NB_TAGS.some(x=>x.id===n.tag)?n.tag:"",pinned:!!n.pinned,createdAt,updatedAt:Number(n.updatedAt)||createdAt,doodle:normalizeDoodle(n.doodle)};
+    }).filter(n=>n.text.trim()||n.doodle);
+  }
+  function normalizeNotebook(nb){
+    const out={show:true,name:""};
+    if(nb&&typeof nb==="object"){
+      if(typeof nb.show==="boolean") out.show=nb.show;
+      if(typeof nb.name==="string") out.name=nb.name.trim().slice(0,12);
+    }
+    return out;
+  }
+
   /* ---------------- state ---------------- */
   const STORE_KEY="shiguang_state_v1";
   let storageReadFailed=false;
@@ -1781,7 +2019,7 @@
   let state=loadState();
 
   function defaultState(){
-    return { recurring:[], days:{}, pointsSpent:0, pets:[], zooInventory:{apple:1,catstick:0,dogfood:0,feast:0,turtlecalcium:0,bamboo:0,birdseed:0,bone:0,twig:0,meal:0}, gachaPityProgress:0, foodChoiceCredits:0, recycledPets:[], notificationsEnabled:false, scheduleRange:"week", sortMode:{recurring:"custom",temp:"custom",schedule:"time"}, tempDividerAfterId:null };
+    return { recurring:[], days:{}, pointsSpent:0, pets:[], zooInventory:{apple:1,catstick:0,dogfood:0,feast:0,turtlecalcium:0,bamboo:0,birdseed:0,bone:0,twig:0,meal:0}, gachaPityProgress:0, foodChoiceCredits:0, recycledPets:[], notes:[], notebook:{show:true,name:""}, notificationsEnabled:false, scheduleRange:"week", sortMode:{recurring:"custom",temp:"custom",schedule:"time"}, tempDividerAfterId:null };
   }
   function migrateItem(it){
     if(it.priority==null) it.priority=3;
@@ -1829,6 +2067,8 @@
         if(typeof pet.y!=="number") pet.y=18+(index*29)%55;
       });
       if(typeof parsed.notificationsEnabled!=="boolean") parsed.notificationsEnabled=false;
+      parsed.notes=normalizeNotes(parsed.notes);
+      parsed.notebook=normalizeNotebook(parsed.notebook);
       if(!["week","fortnight","month","all"].includes(parsed.scheduleRange)) parsed.scheduleRange="week";
       if(!parsed.sortMode) parsed.sortMode={};
       if(!parsed.sortMode.recurring) parsed.sortMode.recurring="custom";
@@ -2290,6 +2530,7 @@
   }
 
   function renderToday(){
+    renderNotebookRow();
     const today=todayStr();
     carryForwardIncompleteTemps(today);
     els.todayLabel.textContent=DL.mdw(new Date().getMonth()+1,new Date().getDate(),(new Date().getDay()+6)%7);
@@ -4987,6 +5228,342 @@
   try{
     if(sessionStorage.getItem("dailylist_reopen_settings")){ sessionStorage.removeItem("dailylist_reopen_settings"); openSettings(); }
   }catch(e){ /* ignore */ }
+
+  /* ---------------- idea notebook: UI ---------------- */
+  const NB_SVG={
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/></svg>'
+  };
+  let nbQuery="", nbFilter="", noteDraft=null, doodle=null, nbInk="ink", nbSize=12, blindNoteId=null, nbReady=false;
+  const nbThumbCache=new Map();
+  function nbEsc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function nbTagName(id){ const t=NB_TAGS.find(x=>x.id===id); return t?DL.L(t.zh,t.en):""; }
+  function nbInkColor(key){ const ink=NB_INKS[key]||NB_INKS.ink; return activeTheme()==="dark"?ink.dark:ink.light; }
+  function notebookName(){ return (state.notebook.name||"").trim()||DL.L("灵感笔记本","Idea Notebook"); }
+  function nbFirstLine(text){ return String(text||"").split(/\n/).map(s=>s.trim()).find(Boolean)||""; }
+  function nbDayKey(ts){ return dateStrOf(new Date(ts)); }
+  function nbDayLabel(key){
+    const today=todayStr(); const [y,m,d]=key.split("-").map(Number);
+    const wi=(new Date(y,m-1,d).getDay()+6)%7;
+    const base=y===new Date().getFullYear()?DL.mdw(m,d,wi):DL.ymdw(y,m,d,wi);
+    const yest=new Date(); yest.setDate(yest.getDate()-1);
+    if(key===today) return DL.L("今天 · ","Today · ")+base;
+    if(key===dateStrOf(yest)) return DL.L("昨天 · ","Yesterday · ")+base;
+    return base;
+  }
+  function nbShortDate(ts){ const d=new Date(ts); return d.getFullYear()===new Date().getFullYear()?DL.md(d.getMonth()+1,d.getDate()):DL.ymd(d.getFullYear(),d.getMonth()+1,d.getDate()); }
+  function nbStamp(n){
+    let s=DL.L("记于 ","Written ")+nbShortDate(n.createdAt)+" "+timeHM(n.createdAt);
+    if(n.updatedAt-n.createdAt>60000) s+=DL.L(" · 编辑于 "," · edited ")+(nbDayKey(n.updatedAt)===nbDayKey(n.createdAt)?"":nbShortDate(n.updatedAt)+" ")+timeHM(n.updatedAt);
+    return s;
+  }
+  function doodleDataUrl(d,rev,id){
+    if(!d) return "";
+    const theme=activeTheme(), key=id+"_"+rev+"_"+theme;
+    if(nbThumbCache.has(key)) return nbThumbCache.get(key);
+    const W=600,H=450,k=W/NB_W;
+    const c=document.createElement("canvas"); c.width=W; c.height=H;
+    const ctx=c.getContext("2d");
+    d.strokes.forEach(s=>drawStrokeOn(ctx,s,k));
+    const url=c.toDataURL("image/png");
+    nbThumbCache.forEach((v,kk)=>{ if(kk.indexOf(id+"_")===0) nbThumbCache.delete(kk); });
+    nbThumbCache.set(key,url);
+    return url;
+  }
+  function drawStrokeOn(ctx,s,k){
+    const color=nbInkColor(s.c), p=s.p;
+    ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=s.s*k; ctx.lineCap="round"; ctx.lineJoin="round";
+    if(p.length<=2){ ctx.beginPath(); ctx.arc(p[0]*k,p[1]*k,s.s*k/2,0,Math.PI*2); ctx.fill(); return; }
+    ctx.beginPath(); ctx.moveTo(p[0]*k,p[1]*k);
+    for(let i=2;i+1<p.length;i+=2) ctx.lineTo(p[i]*k,p[i+1]*k);
+    ctx.stroke();
+  }
+
+  /* row on the to-do page */
+  function renderNotebookRow(){
+    const row=document.getElementById("notebook-row");
+    if(!row||!state.notebook) return;
+    row.hidden=!state.notebook.show;
+    let latest=null; state.notes.forEach(n=>{ if(!latest||n.updatedAt>latest.updatedAt) latest=n; });
+    document.getElementById("nb-row-name").textContent=notebookName();
+    document.getElementById("nb-row-sub").textContent=latest?(nbFirstLine(latest.text)||DL.L("［涂鸦］","[Doodle]")):DL.L("记录创作灵感和日常备忘","Ideas and everyday memos");
+    document.getElementById("nb-row-count").textContent=state.notes.length?String(state.notes.length):"";
+  }
+
+  /* notebook list */
+  function noteCardHtml(n,withDate){
+    const thumb=n.doodle?doodleDataUrl(n.doodle,n.updatedAt,n.id):"";
+    const preview=n.text.trim().slice(0,160);
+    return '<button type="button" class="note-card" data-note-id="'+nbEsc(n.id)+'">'
+      +(thumb?'<img class="note-thumb" alt="" src="'+thumb+'">':'')
+      +(preview?'<span class="note-preview" data-no-i18n>'+nbEsc(preview)+'</span>':'')
+      +'<span class="note-foot">'
+      +(n.tag?'<span class="note-tag tag-'+n.tag+'">'+nbEsc(nbTagName(n.tag))+'</span>':'')
+      +(n.pinned?'<span class="note-pin">'+NB_SVG.pin+'</span>':'')
+      +'<span class="note-time">'+(withDate?nbEsc(nbShortDate(n.createdAt))+" ":"")+timeHM(n.createdAt)+'</span>'
+      +'</span></button>';
+  }
+  function renderNotebook(){
+    const total=state.notes.length;
+    document.getElementById("nb-title").textContent=notebookName();
+    document.getElementById("nb-summary").textContent=total?DL.L("共 "+total+" 条",total+(total===1?" note":" notes")):DL.L("记录创作灵感和日常备忘","Ideas and everyday memos");
+    document.getElementById("nb-search-clear").hidden=!nbQuery;
+    const filters=[{id:"",label:DL.L("全部","All")}].concat(NB_TAGS.map(x=>({id:x.id,label:DL.L(x.zh,x.en)}))).concat([{id:"doodle",label:DL.L("涂鸦","Doodles")}]);
+    document.getElementById("nb-filter").innerHTML=filters.map(f=>'<button type="button" class="chip small'+(f.id===nbFilter?" active":"")+'" data-nb-filter="'+f.id+'" aria-pressed="'+(f.id===nbFilter)+'">'+nbEsc(f.label)+'</button>').join("");
+    const q=nbQuery.trim().toLowerCase();
+    const list=state.notes.filter(n=>{
+      if(nbFilter==="doodle"&&!n.doodle) return false;
+      if(nbFilter&&nbFilter!=="doodle"&&n.tag!==nbFilter) return false;
+      if(q&&n.text.toLowerCase().indexOf(q)<0&&nbTagName(n.tag).toLowerCase().indexOf(q)<0) return false;
+      return true;
+    }).sort((a,b)=>b.createdAt-a.createdAt);
+    let html="";
+    if(!list.length) html='<div class="nb-empty">'+nbEsc(total?DL.L("没有找到相关笔记","No matching notes"):DL.L("还没有笔记，点右上角 ＋ 写下第一条灵感吧","No notes yet. Tap ＋ to write your first one."))+'</div>';
+    const pinned=list.filter(n=>n.pinned);
+    if(pinned.length) html+='<div class="nb-day">'+NB_SVG.pin+nbEsc(DL.L("置顶","Pinned"))+'</div><div class="note-list">'+pinned.map(n=>noteCardHtml(n,true)).join("")+'</div>';
+    let lastKey=null, open=false;
+    list.filter(n=>!n.pinned).forEach(n=>{
+      const key=nbDayKey(n.createdAt);
+      if(key!==lastKey){ if(open) html+='</div>'; html+='<div class="nb-day">'+nbEsc(nbDayLabel(key))+'</div><div class="note-list">'; open=true; lastKey=key; }
+      html+=noteCardHtml(n,false);
+    });
+    if(open) html+='</div>';
+    document.getElementById("nb-list").innerHTML=html;
+  }
+  function openNotebook(){ nbQuery=""; nbFilter=""; document.getElementById("nb-search-input").value=""; renderNotebook(); openBackdrop("notebook-backdrop"); }
+  function onNotebookThemeChange(){
+    if(!nbReady) return;
+    if(document.getElementById("notebook-backdrop").classList.contains("show")) renderNotebook();
+    if(noteDraft) renderNoteEditor();
+    if(doodle){ renderDoodleTools(); redrawDoodle(); }
+  }
+
+  /* note editor */
+  function openNoteEditor(id,focus){
+    const n=id?state.notes.find(x=>x.id===id):null;
+    if(id&&!n){ toast(DL.L("这条笔记已经不在了","That note no longer exists")); return; }
+    const now=Date.now();
+    noteDraft=n?{id:n.id,text:n.text,tag:n.tag,pinned:n.pinned,doodle:n.doodle,createdAt:n.createdAt,updatedAt:n.updatedAt,rev:n.updatedAt,isNew:false}
+               :{id:uid(),text:"",tag:"",pinned:false,doodle:null,createdAt:now,updatedAt:now,rev:now,isNew:true};
+    document.getElementById("note-text").value=noteDraft.text;
+    renderNoteEditor();
+    openBackdrop("note-backdrop");
+    if(focus) setTimeout(()=>document.getElementById("note-text").focus(),200);
+  }
+  function renderNoteEditor(){
+    const d=noteDraft; if(!d) return;
+    document.getElementById("note-stamp").textContent=d.isNew?DL.L("新笔记 · ","New note · ")+timeHM(d.createdAt):nbStamp(d);
+    const pin=document.getElementById("note-pin-btn");
+    pin.setAttribute("aria-pressed",d.pinned?"true":"false");
+    document.getElementById("note-pin-label").textContent=d.pinned?DL.L("已置顶","Pinned"):DL.L("置顶","Pin");
+    const box=document.getElementById("note-doodle-box");
+    box.hidden=!d.doodle;
+    if(d.doodle) document.getElementById("note-doodle-img").src=doodleDataUrl(d.doodle,d.rev,"draft_"+d.id);
+    document.getElementById("note-doodle-label").textContent=d.doodle?DL.L("改涂鸦","Edit doodle"):DL.L("涂鸦","Doodle");
+    document.getElementById("note-tags").innerHTML=NB_TAGS.map(x=>'<button type="button" class="chip small tag-chip tag-'+x.id+(d.tag===x.id?" active":"")+'" data-note-tag="'+x.id+'" aria-pressed="'+(d.tag===x.id)+'">'+nbEsc(DL.L(x.zh,x.en))+'</button>').join("");
+    document.getElementById("note-delete-btn").hidden=d.isNew;
+  }
+  function commitNote(){
+    const d=noteDraft; noteDraft=null;
+    if(!d) return "none";
+    d.text=document.getElementById("note-text").value.slice(0,5000);
+    const idx=state.notes.findIndex(x=>x.id===d.id);
+    const prev=idx>=0?state.notes[idx]:null;
+    if(!d.text.trim()&&!d.doodle){
+      if(!prev) return "none";
+      state.notes.splice(idx,1); saveState(); return "deleted";
+    }
+    const contentChanged=!prev||prev.text!==d.text||prev.doodle!==d.doodle;
+    if(!contentChanged&&prev.tag===d.tag&&prev.pinned===d.pinned) return "none";
+    const note={id:d.id,text:d.text,tag:d.tag,pinned:d.pinned,doodle:d.doodle,createdAt:d.createdAt,updatedAt:contentChanged?Date.now():prev.updatedAt};
+    if(prev) state.notes[idx]=note; else state.notes.push(note);
+    saveState();
+    return prev?"updated":"created";
+  }
+  function afterNotesChange(){
+    renderNotebookRow();
+    if(document.getElementById("notebook-backdrop").classList.contains("show")) renderNotebook();
+  }
+  function finishNote(){
+    const r=commitNote();
+    closeBackdrop("note-backdrop");
+    afterNotesChange();
+    if(r==="created") toast(DL.L("已记下","Saved"));
+    else if(r==="deleted") toast(DL.L("空笔记已删除","Empty note removed"));
+  }
+
+  /* doodle pad */
+  function renderDoodleTools(){
+    document.getElementById("doodle-inks").innerHTML=NB_INK_ORDER.map(id=>'<button type="button" class="ink-dot" data-ink="'+id+'" style="background:'+nbInkColor(id)+'" aria-label="'+id+'" aria-pressed="'+(id===nbInk)+'"></button>').join("");
+    document.getElementById("doodle-sizes").innerHTML=NB_SIZES.map((s,i)=>'<button type="button" class="size-dot" data-size="'+s+'" aria-label="'+["S","M","L"][i]+'" aria-pressed="'+(s===nbSize)+'"><span style="width:'+[5,9,15][i]+'px;height:'+[5,9,15][i]+'px"></span></button>').join("");
+    if(doodle){
+      document.getElementById("doodle-undo-btn").disabled=!(doodle.strokes.length||doodle.cleared);
+      document.getElementById("doodle-clear-btn").disabled=!doodle.strokes.length;
+    }
+  }
+  function sizeDoodleCanvas(){
+    if(!doodle) return;
+    const canvas=document.getElementById("doodle-canvas");
+    const rect=canvas.getBoundingClientRect();
+    if(!rect.width) return;
+    const dpr=window.devicePixelRatio||1;
+    canvas.width=Math.round(rect.width*dpr); canvas.height=Math.round(rect.height*dpr);
+    doodle.ctx=canvas.getContext("2d");
+    doodle.ctx.setTransform(dpr,0,0,dpr,0,0);
+    doodle.k=rect.width/NB_W; doodle.cw=rect.width; doodle.ch=rect.height;
+    redrawDoodle();
+  }
+  function redrawDoodle(){
+    if(!doodle||!doodle.ctx) return;
+    doodle.ctx.clearRect(0,0,doodle.cw,doodle.ch);
+    doodle.strokes.forEach(s=>drawStrokeOn(doodle.ctx,s,doodle.k));
+  }
+  function openDoodle(){
+    if(!noteDraft) return;
+    noteDraft.text=document.getElementById("note-text").value;
+    doodle={strokes:noteDraft.doodle?JSON.parse(JSON.stringify(noteDraft.doodle.strokes)):[],cur:null,cleared:null,warned:false,ctx:null,k:1};
+    doodle.points=doodle.strokes.reduce((a,s)=>a+s.p.length/2,0);
+    renderDoodleTools();
+    openBackdrop("doodle-backdrop");
+    requestAnimationFrame(()=>requestAnimationFrame(sizeDoodleCanvas));
+  }
+  function doodlePoint(e){
+    const rect=document.getElementById("doodle-canvas").getBoundingClientRect();
+    return [Math.max(0,Math.min(NB_W,Math.round((e.clientX-rect.left)/doodle.k))),Math.max(0,Math.min(NB_H,Math.round((e.clientY-rect.top)/doodle.k)))];
+  }
+  function doodleFull(){
+    if(doodle.warned) return;
+    doodle.warned=true;
+    toast(DL.L("这张画已经很满啦，可以先保存，再新建一条笔记继续画","This doodle is full. Save it and start a new note to keep drawing."));
+  }
+  function endDoodleStroke(){
+    if(!doodle||!doodle.cur) return;
+    doodle.strokes.push(doodle.cur); doodle.cur=null; doodle.cleared=null;
+    renderDoodleTools();
+  }
+  function closeDoodle(save){
+    if(save&&doodle&&noteDraft){
+      endDoodleStroke();
+      noteDraft.doodle=normalizeDoodle({strokes:doodle.strokes});
+      noteDraft.rev=Date.now();
+    }
+    doodle=null;
+    closeBackdrop("doodle-backdrop");
+    if(save) renderNoteEditor();
+  }
+
+  /* blind box */
+  function drawBlindBox(){
+    if(!state.notes.length){ toast(DL.L("笔记本还是空的，先记下一条灵感吧","Your notebook is empty. Write something first.")); return; }
+    const today=todayStr();
+    let pool=state.notes.filter(n=>nbDayKey(n.createdAt)!==today&&n.id!==blindNoteId);
+    if(!pool.length) pool=state.notes.filter(n=>n.id!==blindNoteId);
+    if(!pool.length) pool=state.notes;
+    const n=pool[Math.floor(Math.random()*pool.length)];
+    blindNoteId=n.id;
+    document.getElementById("blind-date").textContent=nbDayLabel(nbDayKey(n.createdAt))+"  "+timeHM(n.createdAt);
+    const img=document.getElementById("blind-img");
+    img.hidden=!n.doodle; if(n.doodle) img.src=doodleDataUrl(n.doodle,n.updatedAt,n.id);
+    document.getElementById("blind-text").textContent=n.text.trim().slice(0,400);
+    document.getElementById("blind-tag").innerHTML=n.tag?'<span class="note-tag tag-'+n.tag+'">'+nbEsc(nbTagName(n.tag))+'</span>':"";
+    openBackdrop("blind-backdrop");
+  }
+
+  (function wireNotebook(){
+    const $=id=>document.getElementById(id);
+    $("notebook-row").addEventListener("click",openNotebook);
+    $("nb-close-btn").addEventListener("click",()=>closeBackdrop("notebook-backdrop"));
+    $("notebook-backdrop").addEventListener("click",e=>{ if(e.target.id==="notebook-backdrop") closeBackdrop("notebook-backdrop"); });
+    $("nb-new-btn").addEventListener("click",()=>openNoteEditor(null,true));
+    $("nb-blind-btn").addEventListener("click",drawBlindBox);
+    $("nb-search-input").addEventListener("input",e=>{ nbQuery=e.target.value; renderNotebook(); });
+    $("nb-search-clear").addEventListener("click",()=>{ nbQuery=""; $("nb-search-input").value=""; renderNotebook(); $("nb-search-input").focus(); });
+    $("nb-filter").addEventListener("click",e=>{ const b=e.target.closest("[data-nb-filter]"); if(!b) return; nbFilter=b.dataset.nbFilter; renderNotebook(); });
+    $("nb-list").addEventListener("click",e=>{ const c=e.target.closest("[data-note-id]"); if(c) openNoteEditor(c.dataset.noteId,false); });
+
+    $("note-done-btn").addEventListener("click",finishNote);
+    $("note-backdrop").addEventListener("click",e=>{ if(e.target.id==="note-backdrop") finishNote(); });
+    $("note-text").addEventListener("input",e=>{ if(noteDraft) noteDraft.text=e.target.value; });
+    $("note-pin-btn").addEventListener("click",()=>{ if(!noteDraft) return; noteDraft.pinned=!noteDraft.pinned; renderNoteEditor(); });
+    $("note-tags").addEventListener("click",e=>{ const b=e.target.closest("[data-note-tag]"); if(!b||!noteDraft) return; noteDraft.tag=noteDraft.tag===b.dataset.noteTag?"":b.dataset.noteTag; renderNoteEditor(); });
+    $("note-doodle-btn").addEventListener("click",openDoodle);
+    $("note-doodle-box").addEventListener("click",openDoodle);
+    $("note-delete-btn").addEventListener("click",()=>{
+      if(!noteDraft) return;
+      const id=noteDraft.id;
+      askDelete(DL.L("删除这条笔记？","Delete this note?"),DL.L("删除后将无法恢复。","This can't be undone."),()=>{
+        state.notes=state.notes.filter(x=>x.id!==id);
+        noteDraft=null; saveState();
+        closeBackdrop("note-backdrop"); afterNotesChange();
+        toast(DL.L("笔记已删除","Note deleted"));
+      });
+    });
+    $("note-task-btn").addEventListener("click",()=>{
+      if(!noteDraft) return;
+      const name=nbFirstLine($("note-text").value).slice(0,40);
+      if(!name){ toast(DL.L("先写几个字，再转成待办吧","Write something first, then turn it into a to-do")); return; }
+      commitNote(); closeBackdrop("note-backdrop"); afterNotesChange();
+      $("fab-add").click();
+      fName.value=name;
+    });
+
+    const canvas=$("doodle-canvas");
+    canvas.addEventListener("pointerdown",e=>{
+      if(!doodle||!doodle.ctx) return;
+      e.preventDefault();
+      try{ canvas.setPointerCapture(e.pointerId); }catch(err){ /* ignore */ }
+      if(doodle.points>=NB_MAX_POINTS){ doodleFull(); return; }
+      const pt=doodlePoint(e);
+      doodle.cur={c:nbInk,s:nbSize,p:pt}; doodle.points++;
+      drawStrokeOn(doodle.ctx,doodle.cur,doodle.k);
+    });
+    canvas.addEventListener("pointermove",e=>{
+      const cur=doodle&&doodle.cur; if(!cur) return;
+      e.preventDefault();
+      const pt=doodlePoint(e), n=cur.p.length, lx=cur.p[n-2], ly=cur.p[n-1];
+      if(Math.abs(pt[0]-lx)+Math.abs(pt[1]-ly)<4) return;
+      if(doodle.points>=NB_MAX_POINTS){ doodleFull(); return; }
+      cur.p.push(pt[0],pt[1]); doodle.points++;
+      const ctx=doodle.ctx,k=doodle.k;
+      ctx.strokeStyle=nbInkColor(cur.c); ctx.lineWidth=cur.s*k; ctx.lineCap="round"; ctx.lineJoin="round";
+      ctx.beginPath(); ctx.moveTo(lx*k,ly*k); ctx.lineTo(pt[0]*k,pt[1]*k); ctx.stroke();
+    });
+    ["pointerup","pointercancel"].forEach(t=>canvas.addEventListener(t,endDoodleStroke));
+    window.addEventListener("resize",()=>{ if(doodle) sizeDoodleCanvas(); });
+    $("doodle-inks").addEventListener("click",e=>{ const b=e.target.closest("[data-ink]"); if(!b) return; nbInk=b.dataset.ink; renderDoodleTools(); });
+    $("doodle-sizes").addEventListener("click",e=>{ const b=e.target.closest("[data-size]"); if(!b) return; nbSize=Number(b.dataset.size)||12; renderDoodleTools(); });
+    $("doodle-undo-btn").addEventListener("click",()=>{
+      if(!doodle) return;
+      if(doodle.strokes.length) doodle.strokes.pop();
+      else if(doodle.cleared){ doodle.strokes=doodle.cleared; doodle.cleared=null; }
+      doodle.points=doodle.strokes.reduce((a,s)=>a+s.p.length/2,0); doodle.warned=false;
+      redrawDoodle(); renderDoodleTools();
+    });
+    $("doodle-clear-btn").addEventListener("click",()=>{
+      if(!doodle||!doodle.strokes.length) return;
+      doodle.cleared=doodle.strokes; doodle.strokes=[]; doodle.points=0; doodle.warned=false;
+      redrawDoodle(); renderDoodleTools();
+    });
+    $("doodle-cancel-btn").addEventListener("click",()=>closeDoodle(false));
+    $("doodle-save-btn").addEventListener("click",()=>closeDoodle(true));
+
+    $("blind-again-btn").addEventListener("click",drawBlindBox);
+    $("blind-open-btn").addEventListener("click",()=>{ closeBackdrop("blind-backdrop"); if(blindNoteId) openNoteEditor(blindNoteId,false); });
+    $("blind-backdrop").addEventListener("click",e=>{ if(e.target.id==="blind-backdrop") closeBackdrop("blind-backdrop"); });
+
+    // settings
+    const showBtn=$("nb-show-btn"), nameInput=$("nb-name-input");
+    nameInput.placeholder=DL.L("灵感笔记本","Idea Notebook");
+    function syncNotebookSettings(){
+      showBtn.setAttribute("aria-pressed",state.notebook.show?"true":"false");
+      if(document.activeElement!==nameInput) nameInput.value=state.notebook.name;
+    }
+    $("settings-btn").addEventListener("click",syncNotebookSettings);
+    syncNotebookSettings();
+    showBtn.addEventListener("click",()=>{ state.notebook.show=!state.notebook.show; saveState(); syncNotebookSettings(); renderNotebookRow(); });
+    nameInput.addEventListener("input",()=>{ state.notebook.name=nameInput.value.slice(0,12); saveState(); renderNotebookRow(); });
+    nameInput.addEventListener("blur",()=>{ const v=state.notebook.name.trim(); if(v!==state.notebook.name){ state.notebook.name=v; saveState(); } nameInput.value=v; renderNotebookRow(); });
+    nbReady=true;
+  })();
 
   /* ---------------- init ---------------- */
   renderToday();
